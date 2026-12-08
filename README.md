@@ -13,19 +13,18 @@
 
 ## 📋 Portfolio Overview
 
-| Exercise | Project | What It Proves | Demo |
-| :--- | :--- | :--- | :--- |
-| **Campus FAQ Agent** | [Campus-FAQ-Agent](./Campus-FAQ-Agent) | Grounding, hybrid retrieval & strict refusal behavior | [🎥 2-Min Demo](#1-campus-faq-agent) |
-| **Review Summarizer** | [Review_Summarizer](./Review_Summarizer) | Prompt design, evaluation & human-in-the-loop approval | [🎥 2-Min Demo](#2-guestbook--ai-review-summarizer) |
-| **Research Brief Generator** | [ResearchLens](./ResearchLens) | Source discipline, multi-agent workflow & fact-checking | [🎥 2-Min Demo](#3-researchlens--ai-research--brief-generator) |
-| **Workflow Automation** | [FlowPilot-AI](./FlowPilot-AI) | Tool use, structured output, anomaly detection & error handling | [🎥 2-Min Demo](#4-flowpilot-ai--spreadsheet-workflow-assistant) |
+| Exercise | Project | What It Proves |
+| :--- | :--- | :--- |
+| **Campus FAQ Agent** | [Campus-FAQ-Agent](./Campus-FAQ-Agent) | Grounding, hybrid retrieval & strict refusal behavior |
+| **Review Summarizer** | [Review_Summarizer](./Review_Summarizer) | Prompt design, evaluation & human-in-the-loop approval |
+| **Research Brief Generator** | [ResearchLens](./ResearchLens) | Source discipline, multi-agent workflow & fact-checking |
+| **Workflow Automation** | [FlowPilot-AI](./FlowPilot-AI) | Tool use, structured output, anomaly detection & error handling |
 
 ---
 
 ## 1. Campus FAQ Agent
 📂 **Folder:** [`./Campus-FAQ-Agent`](./Campus-FAQ-Agent)  
-🌐 **Live Demo:** [campus-faq-agents.streamlit.app](https://campus-faq-agents.streamlit.app/)  
-🎥 **2-Minute Walkthrough:** *[Add Loom / YouTube Demo Link Here]*
+🌐 **Live Demo:** [campus-faq-agents.streamlit.app](https://campus-faq-agents.streamlit.app/)
 
 - **Problem:** Students struggle to find accurate answers across scattered department documents, while generic LLMs hallucinate policies.
 - **Approach:** Built a Retrieval-Augmented Generation (RAG) assistant using **Python, Streamlit, FastEmbed, BM25, and Google Gemini** with hybrid search (semantic + keyword) over approved PDF, TXT, and Markdown documents.
@@ -36,8 +35,7 @@
 ---
 
 ## 2. Guestbook – AI Review Summarizer
-📂 **Folder:** [`./Review_Summarizer`](./Review_Summarizer)  
-🎥 **2-Minute Walkthrough:** *[Add Loom / YouTube Demo Link Here]*
+📂 **Folder:** [`./Review_Summarizer`](./Review_Summarizer)
 
 - **Problem:** Hospitality teams spend hours manually reading guest reviews, spotting recurring themes, and drafting polite, consistent responses.
 - **Approach:** Built a full-stack platform (**React, Vite, Tailwind CSS, FastAPI, Pandas, Google Gemini, SQLite**) that ingests CSV/Excel reviews, runs sentiment & theme analysis, generates executive summaries, and drafts guest replies.
@@ -49,8 +47,7 @@
 
 ## 3. ResearchLens – AI Research & Brief Generator
 📂 **Folder:** [`./ResearchLens`](./ResearchLens)  
-🌐 **Live Demo:** [frontend-drab-nu-24.vercel.app](https://frontend-drab-nu-24.vercel.app/)  
-🎥 **2-Minute Walkthrough:** *[Add Loom / YouTube Demo Link Here]*
+🌐 **Live Demo:** [frontend-drab-nu-24.vercel.app](https://frontend-drab-nu-24.vercel.app/)
 
 - **Problem:** Market research requires gathering data from multiple sources, verifying statistics, and avoiding unsupported claims.
 - **Approach:** Built a multi-agent web application (**React, TypeScript, FastAPI, SQLite, Google Gemini, Tavily**) with specialized stages: Planning, Web Research, Information Extraction, Fact Verification, Market Analysis, and Report Generation with PDF export.
@@ -61,8 +58,7 @@
 ---
 
 ## 4. FlowPilot AI – Spreadsheet Workflow Assistant
-📂 **Folder:** [`./FlowPilot-AI`](./FlowPilot-AI)  
-🎥 **2-Minute Walkthrough:** *[Add Loom / YouTube Demo Link Here]*
+📂 **Folder:** [`./FlowPilot-AI`](./FlowPilot-AI)
 
 - **Problem:** Operational teams rely on manual Excel/CSV checks that miss anomalies, duplicate IDs, and formatting errors.
 - **Approach:** Built a 6-stage Python agent pipeline (`SpreadsheetReaderAgent` → `DataValidationAgent` → `ExceptionDetectionAgent` → `IntelligentAnalysisAgent` with Scikit-learn `IsolationForest` → `StatusNoteGenerationAgent` → `ReportGenerationAgent`) with a **React + FastAPI** dashboard.
