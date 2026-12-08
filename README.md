@@ -24,6 +24,7 @@
 
 ## 1. Campus FAQ Agent
 📂 **Folder:** [`./Campus-FAQ-Agent`](./Campus-FAQ-Agent)  
+🌐 **Live Demo:** [campus-faq-agents.streamlit.app](https://campus-faq-agents.streamlit.app/)  
 🎥 **2-Minute Walkthrough:** *[Add Loom / YouTube Demo Link Here]*
 
 - **Problem:** Students struggle to find accurate answers across scattered department documents, while generic LLMs hallucinate policies.
@@ -73,3 +74,4 @@
 
 ## 📬 Connect
 - **GitHub:** [@dhanashreehingnekar28](https://github.com/dhanashreehingnekar28)
+- **Email:** [hingnekar28@gmail.com](mailto:hingnekar28@gmail.com)
