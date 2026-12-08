@@ -35,7 +35,8 @@
 ---
 
 ## 2. Guestbook – AI Review Summarizer
-📂 **Folder:** [`./Review_Summarizer`](./Review_Summarizer)
+📂 **Folder:** [`./Review_Summarizer`](./Review_Summarizer)  
+🌐 **Live Demo:** [review-summarizer-sigma.vercel.app](https://review-summarizer-sigma.vercel.app/)
 
 - **Problem:** Hospitality teams spend hours manually reading guest reviews, spotting recurring themes, and drafting polite, consistent responses.
 - **Approach:** Built a full-stack platform (**React, Vite, Tailwind CSS, FastAPI, Pandas, Google Gemini, SQLite**) that ingests CSV/Excel reviews, runs sentiment & theme analysis, generates executive summaries, and drafts guest replies.
@@ -58,7 +59,8 @@
 ---
 
 ## 4. FlowPilot AI – Spreadsheet Workflow Assistant
-📂 **Folder:** [`./FlowPilot-AI`](./FlowPilot-AI)
+📂 **Folder:** [`./FlowPilot-AI`](./FlowPilot-AI)  
+🌐 **Live Demo:** [flow-pilot-ai-puce-eight.vercel.app](https://flow-pilot-ai-puce-eight.vercel.app)
 
 - **Problem:** Operational teams rely on manual Excel/CSV checks that miss anomalies, duplicate IDs, and formatting errors.
 - **Approach:** Built a 6-stage Python agent pipeline (`SpreadsheetReaderAgent` → `DataValidationAgent` → `ExceptionDetectionAgent` → `IntelligentAnalysisAgent` with Scikit-learn `IsolationForest` → `StatusNoteGenerationAgent` → `ReportGenerationAgent`) with a **React + FastAPI** dashboard.
