@@ -28,19 +28,20 @@ https://github.com/dhanashreehingnekar28/AI-Projects-Portfolio/raw/main/Review_S
 ## 🎯 Portfolio Evaluation & Requirements
 
 ### 1. Problem & Approach
-- **Problem:** Hospitality businesses (hotels & restaurants) receive hundreds of guest reviews and spend hours manually categorizing feedback, identifying recurring issues, and drafting polite, on-brand responses.
-- **Approach:** Built **Guestbook**, a full-stack **React + Vite + Tailwind CSS + FastAPI + SQLite** platform that ingests CSV/Excel reviews, runs **Google Gemini** sentiment & theme analysis, generates executive summaries, and drafts tailored guest responses.
+- **Problem:** Hospitality businesses (hotels & restaurants) receive hundreds of guest reviews across channels and spend hours manually reading feedback, grouping recurring complaints/praise into themes, and drafting polite, on-brand replies.
+- **Approach:** Built **Guestbook**, a full-stack **React + Vite + Tailwind CSS + Recharts + FastAPI + SQLite** platform with dedicated backend services (`upload_service.py`, `sentiment_service.py`, `theme_service.py`, `summary_service.py`, `response_service.py`, `approval_service.py`). It ingests CSV/Excel review batches, runs **Google Gemini** (`google-genai`) sentiment & theme analysis, produces executive summaries, and drafts tailored guest responses.
 
 ### 2. What Failed & How It Was Measured
-- **What Failed:** External LLM APIs can hit rate limits, quota errors, or return malformed JSON, which would break the dashboard.
-- **How It Was Measured:** Implemented a clearly labelled deterministic **Fallback Mode** when `GEMINI_API_KEY` is unavailable or fails, along with strict Pydantic response validation and end-to-end verification scripts.
+- **What Failed:** External LLM APIs can hit rate limits, quota errors, or return malformed JSON, which would break sentiment/theme charts and response drafting. Additionally, unvalidated CSV uploads with missing columns or mixed encodings caused ingestion failures.
+- **How It Was Measured:** Implemented a clearly labelled deterministic **Fallback Mode** when `GEMINI_API_KEY` is unavailable or fails, enforced strict **Pydantic** response schemas, and validated ingestion/analysis end-to-end against real and synthetic hospitality datasets.
 
 ### 3. Evidence of Checking
-- **100-Review Dataset & E2E Scripts:** Tested on 100 sample hospitality reviews ([`backend/data/sample_reviews_100.csv`](./backend/data/sample_reviews_100.csv)), evaluated against [`backend/data/evaluation_dataset.json`](./backend/data/evaluation_dataset.json), and verified with [`verify_e2e.py`](./backend/verify_e2e.py), [`verify_guestbook.py`](./backend/verify_guestbook.py), and [`verify_synthetic.py`](./backend/verify_synthetic.py).
+- **100-Review Dataset & Evaluation Suite:** Tested on 100 sample hospitality reviews ([`backend/data/sample_reviews_100.csv`](./backend/data/sample_reviews_100.csv)) and benchmarked against [`backend/data/evaluation_dataset.json`](./backend/data/evaluation_dataset.json) via the `/api/evaluation` router.
+- **End-to-End Verification Scripts:** Verified full workflows (auth, business creation, CSV upload, sentiment/theme analysis, summary generation, and approval) using [`verify_e2e.py`](./backend/verify_e2e.py), [`verify_guestbook.py`](./backend/verify_guestbook.py), and [`verify_synthetic.py`](./backend/verify_synthetic.py).
 
 ### 4. Responsible Use
-- **Human-in-the-Loop Approval Centre:** No AI-drafted guest response is ever published automatically—every draft enters the Approval Centre for human review and editing.
-- **Data Isolation:** Enforces multi-business isolation and role-based JWT authentication (`bcrypt` password hashing).
+- **Human-in-the-Loop Approval Centre:** No AI-drafted guest response is ever published automatically—every draft enters the **Approval Centre** (`ApprovalCentre.jsx`) where a human reviewer must inspect, edit, and approve or reject it.
+- **Multi-Business Isolation & Auth:** Enforces strict multi-business data isolation, role-based access control, and JWT authentication with `bcrypt` password hashing.
 
 ---
 
