@@ -1,9 +1,17 @@
 from typing import Any, Dict, List
 import numpy as np
 import pandas as pd
-from sklearn.ensemble import IsolationForest
-from sklearn.impute import SimpleImputer
-from sklearn.preprocessing import StandardScaler
+
+try:
+    # Imported lazily so the app still starts on hosts where the compiled
+    # scikit-learn extensions are blocked by an application-control policy.
+    from sklearn.ensemble import IsolationForest
+    from sklearn.impute import SimpleImputer
+    from sklearn.preprocessing import StandardScaler
+
+    SKLEARN_AVAILABLE = True
+except Exception:  # pragma: no cover - environment dependent
+    SKLEARN_AVAILABLE = False
 
 
 def detect_statistical_anomalies(
@@ -14,7 +22,7 @@ def detect_statistical_anomalies(
     if len(df) < 15:
         return {
             "executed": False,
-            "skipped_reason": f"Insufficient records ({len(df)} rows). At least 15 rows are required for Isolation Forest.",
+            "skipped_reason": f"Insufficient records ({len(df)} rows). At least 15 rows are required for ML anomaly detection.",
             "anomalies": [],
             "features_used": [],
         }
@@ -35,19 +43,35 @@ def detect_statistical_anomalies(
         }
 
     numeric_df = df[numeric_cols].apply(pd.to_numeric, errors="coerce")
-    imputer = SimpleImputer(strategy="median")
-    imputed = imputer.fit_transform(numeric_df)
 
-    scaler = StandardScaler()
-    scaled = scaler.fit_transform(imputed)
+    if SKLEARN_AVAILABLE:
+        imputer = SimpleImputer(strategy="median")
+        imputed = imputer.fit_transform(numeric_df)
 
-    model = IsolationForest(
-        contamination=min(max(contamination, 0.01), 0.3),
-        random_state=42,
-        n_estimators=100,
-    )
-    preds = model.fit_predict(scaled)
-    scores = model.decision_function(scaled)
+        scaler = StandardScaler()
+        scaled = scaler.fit_transform(imputed)
+
+        model = IsolationForest(
+            contamination=min(max(contamination, 0.01), 0.3),
+            random_state=42,
+            n_estimators=100,
+        )
+        preds = model.fit_predict(scaled)
+        scores = model.decision_function(scaled)
+    else:
+        # Deterministic fallback: robust z-score distance (median / MAD).
+        arr = numeric_df.to_numpy(dtype=float)
+        medians = np.nanmedian(arr, axis=0)
+        medians = np.where(np.isnan(medians), 0.0, medians)
+        imputed = np.where(np.isnan(arr), medians, arr)
+        mad = np.nanmedian(np.abs(imputed - medians), axis=0)
+        scale = np.where(mad == 0, 1.0, 1.4826 * mad)
+        distance = np.sqrt((((imputed - medians) / scale) ** 2).sum(axis=1))
+        rate = min(max(contamination, 0.01), 0.3)
+        k = max(1, int(round(len(df) * rate)))
+        threshold = np.sort(distance)[-k]
+        preds = np.where(distance >= threshold, -1, 1)
+        scores = -distance / max(threshold, 1e-9)
 
     anomalies: List[Dict[str, Any]] = []
     for idx, (pred, score) in enumerate(zip(preds, scores)):
@@ -67,7 +91,7 @@ def detect_statistical_anomalies(
                     "severity": "Informational",
                     "explanation": (
                         f"Row {row_num} exhibits unusual numerical values across [{', '.join(numeric_cols)}] "
-                        f"(Isolation Forest score: {score:.4f}). This is a statistical outlier, not a confirmed error."
+                        f"(ML anomaly score: {score:.4f}). This is a statistical outlier, not a confirmed error."
                     ),
                     "recommended_action": "Review the record to confirm whether the unusual values are valid.",
                     "is_ml_anomaly": True,

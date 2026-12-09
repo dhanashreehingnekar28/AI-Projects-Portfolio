@@ -1,6 +1,6 @@
-<div align="center">
+﻿<div align="center">
 
-# 💬 Guestbook – AI Review Summarizer
+# ðŸ’¬ Guestbook â€“ AI Review Summarizer
 
 *A full-stack AI-powered guest feedback management and response platform for hospitality businesses.*
 
@@ -16,25 +16,60 @@
 
 ---
 
-## 🎯 Problem & Approach
+## ðŸŽ¯ Problem & Approach
 
 - **Problem:** Hospitality teams spend hours manually reading guest reviews, spotting recurring themes, and drafting polite, consistent responses.
 - **Approach:** Built a full-stack platform (**React, Vite, Tailwind CSS, FastAPI, Pandas, Google Gemini, SQLite**) that ingests CSV/Excel reviews, runs sentiment & theme analysis, generates executive summaries, and drafts guest replies.
 
-## 🧪 What Failed & How It Was Measured
+## ðŸ§ª What Failed & How It Was Measured
 
 - **What Failed:** LLM outputs can vary or fail when API keys/quotas are unavailable; implemented a deterministic **Fallback Mode** and structured JSON validation.
 - **Evidence of Checking:** Evaluated on 100 sample reviews ([`sample_reviews_100.csv`](./backend/data/sample_reviews_100.csv)), [`evaluation_dataset.json`](./backend/data/evaluation_dataset.json), and [`verify_e2e.py`](./backend/verify_e2e.py).
 
-## 🛡️ Responsible Use
+## ðŸ›¡ï¸ Responsible Use
 
-- Mandatory **Human-in-the-Loop Approval Centre**—no AI-drafted response is published without human review.
+- Mandatory **Human-in-the-Loop Approval Centre**â€”no AI-drafted response is published without human review.
 - Multi-business isolation and role-based access control protect tenant data.
 
 ---
 
-## 📬 Connect
+## ðŸ“¬ Connect
 
 - **GitHub:** [@dhanashreehingnekar28](https://github.com/dhanashreehingnekar28)
 - **LinkedIn:** [linkedin.com/in/dhanashreehingnekar](https://www.linkedin.com/in/dhanashreehingnekar/)
 - **Email:** [hingnekar28@gmail.com](mailto:hingnekar28@gmail.com)
+
+
+---
+
+# Guestbook – Guest Feedback Management
+
+> *"Understand every guest's experience."*
+
+**Guestbook** is a full-stack AI-powered guest feedback management and response platform for hospitality businesses (hotels & restaurants). It provides role-based authentication, multi-business isolation, CSV/Excel review ingestion, AI sentiment & theme analysis, executive summaries, and a mandatory **Human-in-the-Loop Approval Centre**.
+
+## Technology Stack
+- **Frontend:** React.js, Vite, Tailwind CSS, Recharts, Lucide React
+- **Backend:** Python, FastAPI, Pandas, Pydantic, PyJWT, bcrypt
+- **AI Layer:** Google Gemini API (`google-genai`) with a clearly labelled **Fallback Mode** when `GEMINI_API_KEY` is not configured
+- **Database:** SQLite (`reviewsense.db`)
+
+## Quick Start
+
+### 1. Backend Setup
+```powershell
+cd backend
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+copy .env.example .env
+# Optional: add GEMINI_API_KEY, JWT_SECRET_KEY, INITIAL_ADMIN_EMAIL, INITIAL_ADMIN_PASSWORD
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+### 2. Frontend Setup
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+Open `http://localhost:5173` in your browser. On first launch, complete the **Initial Admin Setup** screen.

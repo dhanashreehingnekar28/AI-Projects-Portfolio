@@ -58,7 +58,7 @@ def generate_status_note(
         )
     if ml_anomalies:
         concise_parts.append(
-            f"Additionally, {len(ml_anomalies)} statistical anomalies were flagged by Isolation Forest for review."
+            f"Additionally, {len(ml_anomalies)} statistical anomalies were flagged by ML anomaly detection for review."
         )
     concise_parts.append("Please review the flagged records before approving the final report.")
     concise = " ".join(concise_parts)
