@@ -1,6 +1,6 @@
-﻿<div align="center">
+<div align="center">
 
-# ðŸ” ResearchLens â€“ AI Research & Brief Generator
+# 🔍 ResearchLens – AI Research & Brief Generator
 
 *An intelligent multi-agent research and brief generation system with source discipline and fact-checking.*
 
@@ -14,35 +14,10 @@
 
 </div>
 
----
-
-## ðŸŽ¯ Problem & Approach
-
-- **Problem:** Market research requires gathering data from multiple sources, verifying statistics, and avoiding unsupported claims.
-- **Approach:** Built a multi-agent web application (**React, TypeScript, FastAPI, SQLite, Google Gemini, Tavily**) with specialized stages: Planning, Web Research, Information Extraction, Fact Verification, Market Analysis, and Report Generation with PDF export.
-
-## ðŸ§ª What Failed & How It Was Measured
-
-- **What Failed:** Single-pass summarization produced unverified numbers; splitting into a dedicated **Fact Verification** stage caught conflicting or unsupported claims.
-- **Evidence of Checking:** Evaluated against a 20â€“30 question research test set checking source relevance, numerical accuracy, and conflict detection.
-
-## ðŸ›¡ï¸ Responsible Use
-
-- Every figure is linked to a **cited source**, and unsupported or conflicting claims are explicitly flagged.
-- Includes a **human review & approval step** before any report is finalized.
-
----
-
-## ðŸ“¬ Connect
-
-- **GitHub:** [@dhanashreehingnekar28](https://github.com/dhanashreehingnekar28)
-- **LinkedIn:** [linkedin.com/in/dhanashreehingnekar](https://www.linkedin.com/in/dhanashreehingnekar/)
-- **Email:** [hingnekar28@gmail.com](mailto:hingnekar28@gmail.com)
-
-
 ## 🎥 Demonstration Video
 
-- **[▶ Watch Demo Video](./ResearchLens-Demo.mp4)**
+https://github.com/dhanashreehingnekar28/AI-Projects-Portfolio/raw/main/ResearchLens/ResearchLens-Demo.mp4
+
 
 ---
 

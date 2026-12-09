@@ -1,6 +1,6 @@
-﻿<div align="center">
+<div align="center">
 
-# âš™ï¸ FlowPilot AI â€“ Spreadsheet Workflow Assistant
+# ⚙️ FlowPilot AI – Spreadsheet Workflow Assistant
 
 *A full-stack AI workflow automation platform for validating, analyzing, and reporting on operational spreadsheets.*
 
@@ -14,35 +14,10 @@
 
 </div>
 
----
-
-## ðŸŽ¯ Problem & Approach
-
-- **Problem:** Operational teams rely on manual Excel/CSV checks that miss anomalies, duplicate IDs, and formatting errors.
-- **Approach:** Built a 6-stage Python agent pipeline (`SpreadsheetReaderAgent` â†’ `DataValidationAgent` â†’ `ExceptionDetectionAgent` â†’ `IntelligentAnalysisAgent` with Scikit-learn `IsolationForest` â†’ `StatusNoteGenerationAgent` â†’ `ReportGenerationAgent`) with a React + FastAPI dashboard.
-
-## ðŸ§ª What Failed & How It Was Measured
-
-- **What Failed:** Executing untrusted spreadsheet formulas/macros poses security risks; disabled formula execution and enforced strict Pydantic schema validation.
-- **Evidence of Checking:** Verified with [`test_flowpilot.py`](./backend/tests/test_flowpilot.py) covering validation rules, anomaly detection, and Excel/PDF report generation.
-
-## ðŸ›¡ï¸ Responsible Use
-
-- Role-Based Access Control (`ADMIN`, `OPERATOR`, `REVIEWER`) with JWT authentication and full audit logging.
-- Mandatory **Human Approval Center** before any report is approved.
-
----
-
-## ðŸ“¬ Connect
-
-- **GitHub:** [@dhanashreehingnekar28](https://github.com/dhanashreehingnekar28)
-- **LinkedIn:** [linkedin.com/in/dhanashreehingnekar](https://www.linkedin.com/in/dhanashreehingnekar/)
-- **Email:** [hingnekar28@gmail.com](mailto:hingnekar28@gmail.com)
-
-
 ## 🎥 Demonstration Video
 
-- **[▶ Watch Demo Video](./FlowPilot-AI-Demo.mp4)**
+https://github.com/dhanashreehingnekar28/AI-Projects-Portfolio/raw/main/FlowPilot-AI/FlowPilot-AI-Demo.mp4
+
 
 ---
 

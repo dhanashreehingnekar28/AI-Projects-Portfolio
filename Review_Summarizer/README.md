@@ -1,6 +1,6 @@
-﻿<div align="center">
+<div align="center">
 
-# ðŸ’¬ Guestbook â€“ AI Review Summarizer
+# 💬 Guestbook – AI Review Summarizer
 
 *A full-stack AI-powered guest feedback management and response platform for hospitality businesses.*
 
@@ -13,32 +13,6 @@
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
 
 </div>
-
----
-
-## ðŸŽ¯ Problem & Approach
-
-- **Problem:** Hospitality teams spend hours manually reading guest reviews, spotting recurring themes, and drafting polite, consistent responses.
-- **Approach:** Built a full-stack platform (**React, Vite, Tailwind CSS, FastAPI, Pandas, Google Gemini, SQLite**) that ingests CSV/Excel reviews, runs sentiment & theme analysis, generates executive summaries, and drafts guest replies.
-
-## ðŸ§ª What Failed & How It Was Measured
-
-- **What Failed:** LLM outputs can vary or fail when API keys/quotas are unavailable; implemented a deterministic **Fallback Mode** and structured JSON validation.
-- **Evidence of Checking:** Evaluated on 100 sample reviews ([`sample_reviews_100.csv`](./backend/data/sample_reviews_100.csv)), [`evaluation_dataset.json`](./backend/data/evaluation_dataset.json), and [`verify_e2e.py`](./backend/verify_e2e.py).
-
-## ðŸ›¡ï¸ Responsible Use
-
-- Mandatory **Human-in-the-Loop Approval Centre**â€”no AI-drafted response is published without human review.
-- Multi-business isolation and role-based access control protect tenant data.
-
----
-
-## ðŸ“¬ Connect
-
-- **GitHub:** [@dhanashreehingnekar28](https://github.com/dhanashreehingnekar28)
-- **LinkedIn:** [linkedin.com/in/dhanashreehingnekar](https://www.linkedin.com/in/dhanashreehingnekar/)
-- **Email:** [hingnekar28@gmail.com](mailto:hingnekar28@gmail.com)
-
 
 ---
 

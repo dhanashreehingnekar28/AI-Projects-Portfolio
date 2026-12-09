@@ -1,6 +1,6 @@
-﻿<div align="center">
+<div align="center">
 
-# ðŸŽ“ Campus FAQ Agent
+# 🎓 Campus FAQ Agent
 
 *An AI-powered Campus FAQ Assistant built with Retrieval-Augmented Generation (RAG), hybrid search, and strict refusal behavior.*
 
@@ -14,36 +14,10 @@
 
 </div>
 
----
-
-## ðŸŽ¯ Problem & Approach
-
-- **Problem:** Students struggle to find accurate answers across scattered department documents, while generic LLMs hallucinate policies.
-- **Approach:** Built a RAG assistant using **Python, Streamlit, FastEmbed, BM25, PyPDF, and Google Gemini** with hybrid search (semantic embeddings + BM25 keyword retrieval) over approved PDF, TXT, and Markdown documents.
-
-## ðŸ§ª What Failed & How It Was Measured
-
-- **What Failed:** Pure semantic search missed exact policy codes, dates, and form numbers; adding **BM25 hybrid retrieval** fixed keyword recall.
-- **Evidence of Checking:** Verified against structured evaluation sets ([`tests/dev.csv`](./campus-faq-agent/tests/dev.csv), [`tests/fresh.csv`](./campus-faq-agent/tests/fresh.csv), [`tests/heldout.csv`](./campus-faq-agent/tests/heldout.csv)) and [`evaluate.py`](./campus-faq-agent/evaluate.py) to measure retrieval accuracy and refusal behavior (`"I don't know"` when evidence is missing).
-
-## ðŸ›¡ï¸ Responsible Use
-
-- Answers are strictly grounded in uploaded department documents with **source citations** (document name, section, and passage).
-- **Refusal behavior** prevents guessing when evidence is unavailable.
-- No personal student data is sent in prompts.
-
----
-
-## ðŸ“¬ Connect
-
-- **GitHub:** [@dhanashreehingnekar28](https://github.com/dhanashreehingnekar28)
-- **LinkedIn:** [linkedin.com/in/dhanashreehingnekar](https://www.linkedin.com/in/dhanashreehingnekar/)
-- **Email:** [hingnekar28@gmail.com](mailto:hingnekar28@gmail.com)
-
-
 ## 🎥 Demonstration Video
 
-- **[▶ Watch Demo Video](./Campus_FAQ_Agent_Demo.mp4)**
+https://github.com/dhanashreehingnekar28/AI-Projects-Portfolio/raw/main/Campus-FAQ-Agent/Campus_FAQ_Agent_Demo.mp4
+
 
 ---
 
@@ -232,5 +206,3 @@ These are development-stage results, not a final independent benchmark.
 ## 👩‍💻 Author
 
 Developed as an AI Agent development project demonstrating document grounding, information retrieval, refusal behaviour and responsible AI.
-
- 
