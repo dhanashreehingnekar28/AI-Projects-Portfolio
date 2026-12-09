@@ -4,7 +4,7 @@
 
 *An intelligent multi-agent research and brief generation system with source discipline and fact-checking.*
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://frontend-drab-nu-24.vercel.app/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000000?style=for-the-badge)](https://frontend-drab-nu-24.vercel.app/)
 [![GitHub Portfolio](https://img.shields.io/badge/Portfolio-AI--Projects--Portfolio-181717?style=for-the-badge&logo=github)](https://github.com/dhanashreehingnekar28/AI-Projects-Portfolio)
 
 ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
@@ -14,10 +14,31 @@
 
 </div>
 
+---
+
+## 🌐 Live Deployment
+- **Live App:** https://frontend-drab-nu-24.vercel.app/
+
 ## 🎥 Demonstration Video
 
 https://github.com/dhanashreehingnekar28/AI-Projects-Portfolio/raw/main/ResearchLens/ResearchLens-Demo.mp4
 
+---
+
+## 🎯 Portfolio Evaluation & Requirements
+
+### 1. Problem & Approach
+- **Problem:** Market research requires gathering data from multiple sources, verifying statistics, and avoiding unsupported claims.
+- **Approach:** Built a multi-agent web application (**React, TypeScript, FastAPI, SQLite, Google Gemini, Tavily**) with specialized stages: Planning, Web Research, Information Extraction, Fact Verification, Market Analysis, and Report Generation with PDF export.
+
+### 2. What Failed & How It Was Measured
+- **What Failed:** Single-pass summarization produced unverified numbers; splitting into a dedicated **Fact Verification** stage caught conflicting or unsupported claims.
+
+### 3. Evidence of Checking
+- **Evaluation:** Evaluated against a 20–30 question research test set checking source relevance, numerical accuracy, and conflict detection.
+
+### 4. Responsible Use
+- **Safeguards:** Every figure is linked to a **cited source**, unsupported or conflicting claims are flagged, and a **human review & approval step** is required before finalizing any brief.
 
 ---
 

@@ -4,7 +4,7 @@
 
 *A full-stack AI workflow automation platform for validating, analyzing, and reporting on operational spreadsheets.*
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://flow-pilot-q2c73v20w-hingnekar28-4708.vercel.app/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000000?style=for-the-badge)](https://flow-pilot-q2c73v20w-hingnekar28-4708.vercel.app/)
 [![GitHub Portfolio](https://img.shields.io/badge/Portfolio-AI--Projects--Portfolio-181717?style=for-the-badge&logo=github)](https://github.com/dhanashreehingnekar28/AI-Projects-Portfolio)
 
 ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
@@ -14,10 +14,31 @@
 
 </div>
 
+---
+
+## 🌐 Live Deployment
+- **Live App:** https://flow-pilot-q2c73v20w-hingnekar28-4708.vercel.app/
+
 ## 🎥 Demonstration Video
 
 https://github.com/dhanashreehingnekar28/AI-Projects-Portfolio/raw/main/FlowPilot-AI/FlowPilot-AI-Demo.mp4
 
+---
+
+## 🎯 Portfolio Evaluation & Requirements
+
+### 1. Problem & Approach
+- **Problem:** Operational teams rely on manual Excel/CSV checks that miss anomalies, duplicate IDs, and formatting errors.
+- **Approach:** Built a 6-stage Python agent pipeline (`SpreadsheetReaderAgent` → `DataValidationAgent` → `ExceptionDetectionAgent` → `IntelligentAnalysisAgent` with Scikit-learn `IsolationForest` → `StatusNoteGenerationAgent` → `ReportGenerationAgent`) with a React + FastAPI dashboard.
+
+### 2. What Failed & How It Was Measured
+- **What Failed:** Executing untrusted spreadsheet formulas/macros poses security risks; disabled formula execution and enforced strict Pydantic schema validation.
+
+### 3. Evidence of Checking
+- **Evaluation:** Verified with [`test_flowpilot.py`](./backend/tests/test_flowpilot.py) covering validation rules, anomaly detection, and Excel/PDF report generation.
+
+### 4. Responsible Use
+- **Safeguards:** Role-Based Access Control (`ADMIN`, `OPERATOR`, `REVIEWER`) with JWT authentication, full audit logging, and a mandatory **Human Approval Center** before any report is approved.
 
 ---
 

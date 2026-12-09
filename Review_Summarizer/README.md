@@ -4,7 +4,7 @@
 
 *A full-stack AI-powered guest feedback management and response platform for hospitality businesses.*
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://review-summarizer-h7kb.vercel.app/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000000?style=for-the-badge)](https://review-summarizer-h7kb.vercel.app/)
 [![GitHub Portfolio](https://img.shields.io/badge/Portfolio-AI--Projects--Portfolio-181717?style=for-the-badge&logo=github)](https://github.com/dhanashreehingnekar28/AI-Projects-Portfolio)
 
 ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
@@ -13,6 +13,28 @@
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
 
 </div>
+
+---
+
+## 🌐 Live Deployment
+- **Live App:** https://review-summarizer-h7kb.vercel.app/
+
+---
+
+## 🎯 Portfolio Evaluation & Requirements
+
+### 1. Problem & Approach
+- **Problem:** Hospitality teams spend hours manually reading guest reviews, spotting recurring themes, and drafting polite, consistent responses.
+- **Approach:** Built a full-stack platform (**React, Vite, Tailwind CSS, FastAPI, Pandas, Google Gemini, SQLite**) that ingests CSV/Excel reviews, runs sentiment & theme analysis, generates executive summaries, and drafts guest replies.
+
+### 2. What Failed & How It Was Measured
+- **What Failed:** LLM outputs can vary or fail when API keys/quotas are unavailable; implemented a deterministic **Fallback Mode** and structured JSON validation.
+
+### 3. Evidence of Checking
+- **Evaluation:** Evaluated on 100 sample reviews ([`sample_reviews_100.csv`](./backend/data/sample_reviews_100.csv)), [`evaluation_dataset.json`](./backend/data/evaluation_dataset.json), and [`verify_e2e.py`](./backend/verify_e2e.py).
+
+### 4. Responsible Use
+- **Safeguards:** Mandatory **Human-in-the-Loop Approval Centre**—no AI-drafted response is published without human review, and multi-business isolation protects tenant data.
 
 ---
 
