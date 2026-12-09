@@ -19,6 +19,10 @@
 ## 🌐 Live Deployment
 - **Live App:** https://review-summarizer-h7kb.vercel.app/
 
+## 🎥 Demonstration Video
+
+https://github.com/dhanashreehingnekar28/AI-Projects-Portfolio/raw/main/Review_Summarizer/Guestbook-Demo.mp4
+
 ---
 
 ## 🎯 Portfolio Evaluation & Requirements
