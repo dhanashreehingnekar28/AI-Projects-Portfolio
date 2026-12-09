@@ -28,17 +28,25 @@ https://github.com/dhanashreehingnekar28/AI-Projects-Portfolio/raw/main/Research
 ## 🎯 Portfolio Evaluation & Requirements
 
 ### 1. Problem & Approach
-- **Problem:** Market research requires gathering data from multiple sources, verifying statistics, and avoiding unsupported claims.
-- **Approach:** Built a multi-agent web application (**React, TypeScript, FastAPI, SQLite, Google Gemini, Tavily**) with specialized stages: Planning, Web Research, Information Extraction, Fact Verification, Market Analysis, and Report Generation with PDF export.
+- **Problem:** Market research requires collecting statistics from multiple websites, checking their reliability, and synthesizing a structured brief—a manual process that is slow and prone to unsupported claims or inconsistent figures.
+- **Approach:** Built a full-stack **React + TypeScript + FastAPI + SQLite** application integrating **Google Gemini** and **Tavily** web search into a **6-stage multi-agent workflow**:
+  1. **Research Planning** (decomposes the topic into targeted research questions)
+  2. **Web Research** (gathers live sources via Tavily)
+  3. **Information Extraction** (extracts statistics, facts, and key findings)
+  4. **Fact Verification** (cross-checks claims against source evidence)
+  5. **Market Analysis** (identifies trends, opportunities, and challenges)
+  6. **Report Generation** (produces a structured brief with citations and PDF export)
 
 ### 2. What Failed & How It Was Measured
-- **What Failed:** Single-pass summarization produced unverified numbers; splitting into a dedicated **Fact Verification** stage caught conflicting or unsupported claims.
+- **What Failed:** Single-pass summarization frequently produced unverified numbers or blended conflicting statistics from different reporting periods.
+- **How It Was Measured:** Isolated **Fact Verification** into a dedicated agent stage that checks whether numerical values and reporting periods match the cited source and flags unsupported or conflicting claims.
 
 ### 3. Evidence of Checking
-- **Evaluation:** Evaluated against a 20–30 question research test set checking source relevance, numerical accuracy, and conflict detection.
+- **20–30 Question Evaluation Set:** Evaluated across diverse market research topics to record source relevance, whether cited sources actually support each claim, whether numerical values/periods match, and whether conflicting claims are flagged.
 
 ### 4. Responsible Use
-- **Safeguards:** Every figure is linked to a **cited source**, unsupported or conflicting claims are flagged, and a **human review & approval step** is required before finalizing any brief.
+- **Source Discipline:** Every figure in the generated brief is linked to a cited source.
+- **Human Review & Approval:** Includes user authentication, role-based access, report editing, and a mandatory **human review and approval step** before any brief is considered final.
 
 ---
 

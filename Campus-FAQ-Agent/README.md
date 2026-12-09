@@ -28,17 +28,21 @@ https://github.com/dhanashreehingnekar28/AI-Projects-Portfolio/raw/main/Campus-F
 ## 🎯 Portfolio Evaluation & Requirements
 
 ### 1. Problem & Approach
-- **Problem:** Students struggle to find accurate answers across scattered department documents, while generic LLMs hallucinate policies.
-- **Approach:** Built a RAG assistant using **Python, Streamlit, FastEmbed, BM25, PyPDF, and Google Gemini** with hybrid search (semantic embeddings + BM25 keyword retrieval) over approved PDF, TXT, and Markdown documents.
+- **Problem:** Students frequently struggle to find accurate answers across scattered department documents (attendance rules, examination schedules, library policies, and internship guidelines). Generic LLMs often hallucinate campus policies when queried without grounding.
+- **Approach:** Built a Retrieval-Augmented Generation (RAG) assistant in **Python** and **Streamlit** that ingests approved **PDF, TXT, and Markdown** documents, chunks them into searchable sections, and retrieves evidence using **hybrid search**—combining **FastEmbed** semantic embeddings with **BM25** keyword retrieval—before optionally synthesizing a cited response with **Google Gemini**.
 
 ### 2. What Failed & How It Was Measured
-- **What Failed:** Pure semantic search missed exact policy codes, dates, and form numbers; adding **BM25 hybrid retrieval** fixed keyword recall.
+- **What Failed:** Relying purely on semantic vector search missed exact policy codes, course numbers, and specific dates. Conversely, pure keyword search missed paraphrased student questions.
+- **How It Was Measured:** Combined semantic and BM25 scores into a hybrid retriever and measured retrieval precision, citation accuracy, and refusal behavior across automated **Pytest** suites (`test_agent.py`, `test_retrieval.py`, `test_semantic.py`, `test_roles.py`, `test_security.py`, `test_store.py`) and [`evaluate.py`](./campus-faq-agent/evaluate.py).
 
 ### 3. Evidence of Checking
-- **Evaluation:** Verified against structured evaluation sets ([`tests/dev.csv`](./campus-faq-agent/tests/dev.csv), [`tests/fresh.csv`](./campus-faq-agent/tests/fresh.csv), [`tests/heldout.csv`](./campus-faq-agent/tests/heldout.csv)) and [`evaluate.py`](./campus-faq-agent/evaluate.py) to measure retrieval accuracy and refusal behavior (`"I don't know"` when evidence is missing).
+- **Structured Test Sets:** Evaluated against three separate CSV test datasets—[`tests/dev.csv`](./campus-faq-agent/tests/dev.csv), [`tests/fresh.csv`](./campus-faq-agent/tests/fresh.csv), and [`tests/heldout.csv`](./campus-faq-agent/tests/heldout.csv)—covering both answerable campus queries and out-of-scope questions.
+- **Recorded Outcomes:** The evaluation suite records right and wrong answers, verifying that the agent returns source-supported answers for in-scope queries and strictly refuses (`"I don't know"`) when sufficient evidence is absent.
 
 ### 4. Responsible Use
-- **Safeguards:** Answers are strictly grounded in uploaded department documents with **source citations** (document name, section, and passage), strict refusal when evidence is missing, and no personal student data in prompts.
+- **Strict Grounding & Citations:** Every answer displays the exact source document name, section, and retrieved passage.
+- **Refusal Behavior:** The agent is explicitly instructed to refuse rather than guess when department documents do not contain the answer.
+- **Privacy:** No personal student data is sent in LLM prompts, and document management is protected behind an **Admin Dashboard** (`auth.py`).
 
 ---
 

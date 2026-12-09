@@ -28,17 +28,25 @@ https://github.com/dhanashreehingnekar28/AI-Projects-Portfolio/raw/main/FlowPilo
 ## 🎯 Portfolio Evaluation & Requirements
 
 ### 1. Problem & Approach
-- **Problem:** Operational teams rely on manual Excel/CSV checks that miss anomalies, duplicate IDs, and formatting errors.
-- **Approach:** Built a 6-stage Python agent pipeline (`SpreadsheetReaderAgent` → `DataValidationAgent` → `ExceptionDetectionAgent` → `IntelligentAnalysisAgent` with Scikit-learn `IsolationForest` → `StatusNoteGenerationAgent` → `ReportGenerationAgent`) with a React + FastAPI dashboard.
+- **Problem:** Operational teams rely on manual Excel (`.xlsx`) and CSV (`.csv`) checks that are slow, error-prone, and frequently miss duplicate identifiers, out-of-range values, and subtle numeric anomalies.
+- **Approach:** Built a full-stack **React + FastAPI** workflow automation platform powered by a **6-stage Python agent pipeline** (`AgentOrchestrator` in `backend/app/agents/orchestrator.py`):
+  1. `SpreadsheetReaderAgent` (safe parsing & schema detection)
+  2. `DataValidationAgent` (deterministic rule-based checks)
+  3. `ExceptionDetectionAgent` (severity classification)
+  4. `IntelligentAnalysisAgent` (Scikit-learn `IsolationForest` anomaly detection)
+  5. `StatusNoteGenerationAgent` (deterministic status note generation)
+  6. `ReportGenerationAgent` (4-sheet Processed Excel, Exceptions Excel, Summary PDF, and Detailed PDF)
 
 ### 2. What Failed & How It Was Measured
-- **What Failed:** Executing untrusted spreadsheet formulas/macros poses security risks; disabled formula execution and enforced strict Pydantic schema validation.
+- **What Failed:** Executing untrusted spreadsheet formulas or macros poses security risks, and unvalidated inputs caused downstream pipeline crashes.
+- **How It Was Measured:** Disabled formula/macro execution at ingestion, enforced strict **Pydantic** schema validation, and tracked job state transitions (`Uploaded` → `Processing` → `Validation Completed` → `Analysis Completed` → `Pending Approval` → `Approved` / `Rejected`) in SQLite via SQLAlchemy.
 
 ### 3. Evidence of Checking
-- **Evaluation:** Verified with [`test_flowpilot.py`](./backend/tests/test_flowpilot.py) covering validation rules, anomaly detection, and Excel/PDF report generation.
+- **Automated Test Suite:** Verified with [`backend/tests/test_flowpilot.py`](./backend/tests/test_flowpilot.py) covering spreadsheet ingestion, validation rules (missing values, duplicate IDs, invalid dates/numbers), `IsolationForest` anomaly detection, and Excel/PDF report generation.
 
 ### 4. Responsible Use
-- **Safeguards:** Role-Based Access Control (`ADMIN`, `OPERATOR`, `REVIEWER`) with JWT authentication, full audit logging, and a mandatory **Human Approval Center** before any report is approved.
+- **Role-Based Access Control (RBAC):** Enforces `ADMIN`, `OPERATOR`, and `REVIEWER` roles at the FastAPI backend using JWT authentication and bcrypt password hashing.
+- **Human-in-the-Loop Approval:** Reports enter `Pending Approval` and cannot be finalized until a `REVIEWER` or `ADMIN` explicitly approves or rejects them with a reason, backed by full audit logging.
 
 ---
 

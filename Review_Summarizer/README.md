@@ -28,17 +28,19 @@ https://github.com/dhanashreehingnekar28/AI-Projects-Portfolio/raw/main/Review_S
 ## 🎯 Portfolio Evaluation & Requirements
 
 ### 1. Problem & Approach
-- **Problem:** Hospitality teams spend hours manually reading guest reviews, spotting recurring themes, and drafting polite, consistent responses.
-- **Approach:** Built a full-stack platform (**React, Vite, Tailwind CSS, FastAPI, Pandas, Google Gemini, SQLite**) that ingests CSV/Excel reviews, runs sentiment & theme analysis, generates executive summaries, and drafts guest replies.
+- **Problem:** Hospitality businesses (hotels & restaurants) receive hundreds of guest reviews and spend hours manually categorizing feedback, identifying recurring issues, and drafting polite, on-brand responses.
+- **Approach:** Built **Guestbook**, a full-stack **React + Vite + Tailwind CSS + FastAPI + SQLite** platform that ingests CSV/Excel reviews, runs **Google Gemini** sentiment & theme analysis, generates executive summaries, and drafts tailored guest responses.
 
 ### 2. What Failed & How It Was Measured
-- **What Failed:** LLM outputs can vary or fail when API keys/quotas are unavailable; implemented a deterministic **Fallback Mode** and structured JSON validation.
+- **What Failed:** External LLM APIs can hit rate limits, quota errors, or return malformed JSON, which would break the dashboard.
+- **How It Was Measured:** Implemented a clearly labelled deterministic **Fallback Mode** when `GEMINI_API_KEY` is unavailable or fails, along with strict Pydantic response validation and end-to-end verification scripts.
 
 ### 3. Evidence of Checking
-- **Evaluation:** Evaluated on 100 sample reviews ([`sample_reviews_100.csv`](./backend/data/sample_reviews_100.csv)), [`evaluation_dataset.json`](./backend/data/evaluation_dataset.json), and [`verify_e2e.py`](./backend/verify_e2e.py).
+- **100-Review Dataset & E2E Scripts:** Tested on 100 sample hospitality reviews ([`backend/data/sample_reviews_100.csv`](./backend/data/sample_reviews_100.csv)), evaluated against [`backend/data/evaluation_dataset.json`](./backend/data/evaluation_dataset.json), and verified with [`verify_e2e.py`](./backend/verify_e2e.py), [`verify_guestbook.py`](./backend/verify_guestbook.py), and [`verify_synthetic.py`](./backend/verify_synthetic.py).
 
 ### 4. Responsible Use
-- **Safeguards:** Mandatory **Human-in-the-Loop Approval Centre**—no AI-drafted response is published without human review, and multi-business isolation protects tenant data.
+- **Human-in-the-Loop Approval Centre:** No AI-drafted guest response is ever published automatically—every draft enters the Approval Centre for human review and editing.
+- **Data Isolation:** Enforces multi-business isolation and role-based JWT authentication (`bcrypt` password hashing).
 
 ---
 
